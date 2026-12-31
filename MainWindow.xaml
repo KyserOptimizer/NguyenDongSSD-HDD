@@ -1,0 +1,218 @@
+﻿<Window x:Class="NguyenDongDiskOptimizer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NguyenDong Disk Optimizer v3.5.0 PRO"
+        Height="660" Width="880"
+        WindowStartupLocation="CenterScreen"
+        Background="#090D16"
+        ResizeMode="CanMinimize">
+    <Window.Resources>
+        <Style x:Key="ActionBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.86"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="FontSize" Value="12.2"/>
+            <Setter Property="Margin" Value="0,3.5,8,3.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="#111827"/>
+            <Setter Property="BorderBrush" Value="#1F2937"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style TargetType="TabItem">
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Bd" Background="#0F172A" CornerRadius="8,8,0,0" Margin="0,0,6,0" Padding="{TemplateBinding Padding}" BorderBrush="#1E293B" BorderThickness="1,1,1,0">
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1E293B"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#38BDF8"/>
+                                <Setter Property="Foreground" Value="#38BDF8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="NGUYENDONG" FontSize="22" FontWeight="ExtraBold" Foreground="#F8FAFC"/>
+                    <TextBlock Text=" DISK OPTIMIZER" FontSize="22" FontWeight="ExtraBold" Foreground="#38BDF8"/>
+                </StackPanel>
+                <TextBlock Text="Tổng hợp Tweak SSD / NVMe &amp; HDD (CTT / Optimizer / Winaero)  •  KyserOptimizer" FontSize="11.5" Foreground="#64748B" Margin="0,2,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="BtnScan" Style="{StaticResource ActionBtn}" Content="↻ Quét lại" Background="#334155" Margin="0,0,8,0" Click="BtnScan_Click"/>
+                <Border Background="#1E293B" CornerRadius="10" Padding="12,6" BorderBrush="#334155" BorderThickness="1">
+                    <TextBlock Text="v3.5.0 PRO" FontSize="11" FontWeight="Bold" Foreground="#38BDF8"/>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- DANH SÁCH Ổ CỨNG -->
+        <Border Grid.Row="1" Background="#111827" CornerRadius="10" Padding="12" Margin="0,0,0,12" BorderBrush="#1F2937" BorderThickness="1">
+            <StackPanel>
+                <Grid Margin="0,0,0,8">
+                    <TextBlock Text="Ổ CỨNG VẬT LÝ TRÊN HỆ THỐNG" FontSize="10.5" FontWeight="Bold" Foreground="#94A3B8"/>
+                    <TextBlock x:Name="TxtDiskCount" Text="Đang quét..." FontSize="10.5" Foreground="#38BDF8" HorizontalAlignment="Right"/>
+                </Grid>
+                <ItemsControl x:Name="DiskCardsControl">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#1E293B" CornerRadius="7" Padding="10,7" Margin="0,0,0,4" BorderBrush="#334155" BorderThickness="1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Background="{Binding TypeBadgeColor}" CornerRadius="5" Padding="9,3" Margin="0,0,10,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding MediaType}" Foreground="White" FontWeight="Bold" FontSize="10.5"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding FriendlyName}" Foreground="#F8FAFC" FontWeight="SemiBold" FontSize="13"/>
+                                        <TextBlock Text="{Binding Subtitle}" Foreground="#94A3B8" FontSize="11"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Background="#0F172A" CornerRadius="5" Padding="9,4" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding HealthStatus}" Foreground="{Binding HealthColor}" FontWeight="Bold" FontSize="11"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <!-- 2 MỤC: SSD & HDD -->
+        <TabControl Grid.Row="2" Margin="0,0,0,12" Padding="12">
+            <!-- TAB 1: SSD / NVMe -->
+            <TabItem Header="⚡ SSD / NVMe">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <UniformGrid Columns="2" Margin="0,0,0,12">
+                        <CheckBox x:Name="ChkSsdTrim" Content="Bật TRIM &amp; chạy ReTrim toàn bộ SSD" IsChecked="True"/>
+                        <CheckBox x:Name="ChkSsdNtfs" Content="NTFS Pro (8dot3, LastAccess, Tắt Encrypt/Compress)" IsChecked="True"/>
+                        <CheckBox x:Name="ChkSsdPrefetch" Content="Tắt Prefetch, Superfetch &amp; SysMain (giảm ghi ngầm)" IsChecked="True"/>
+                        <CheckBox x:Name="ChkSsdSched" Content="Tắt Scheduled Defrag &amp; Storage Sense ngầm" IsChecked="True"/>
+                        <CheckBox x:Name="ChkSsdPower" Content="Tắt Disk Sleep &amp; PCIe Power Saving (ASPM)" IsChecked="True"/>
+                        <CheckBox x:Name="ChkSsdAnti100" Content="Chống 100% Disk (WSearch, DiagTrack, DoSvc)" IsChecked="True"/>
+                        <CheckBox x:Name="ChkSsdHibernate" Content="Tắt Hibernate (giải phóng vài GB ổ C:)" IsChecked="False"/>
+                        <CheckBox x:Name="ChkSsdClean" Content="Dọn file tạm Temp &amp; Windows Update Cache" IsChecked="False"/>
+                    </UniformGrid>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="BtnApplySsd" Grid.Column="0" Style="{StaticResource ActionBtn}" Content="⚡ Áp Dụng Tweak SSD Đã Chọn" Background="#0284C7" Margin="0,0,8,0" Click="BtnApplySsd_Click"/>
+                        <Button x:Name="BtnCleanSsd" Grid.Column="1" Style="{StaticResource ActionBtn}" Content="🧹 Dọn Rác &amp; Update Cache" Background="#0D9488" Margin="0,0,8,0" Click="BtnCleanTemp_Click"/>
+                        <Button Grid.Column="2" Style="{StaticResource ActionBtn}" Content="🪟 Optimize Drives" Background="#334155" Click="BtnOpenDfrgui_Click"/>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 2: HDD -->
+            <TabItem Header="💿 HDD">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <UniformGrid Columns="2" Margin="0,0,0,12">
+                        <CheckBox x:Name="ChkHddDefrag" Content="Chống phân mảnh sâu (Defrag + SlabConsolidate)" IsChecked="True"/>
+                        <CheckBox x:Name="ChkHddNtfs" Content="NTFS Pro (8dot3, LastAccess, Tắt Encrypt/Compress)" IsChecked="True"/>
+                        <CheckBox x:Name="ChkHddIndex" Content="Tắt Drive Indexing (WSearch) &amp; AutoPlay" IsChecked="True"/>
+                        <CheckBox x:Name="ChkHddPower" Content="Tắt Disk Sleep &amp; APM (tránh đầu đọc park)" IsChecked="True"/>
+                        <CheckBox x:Name="ChkHddAnti100" Content="Chống 100% Disk (WSearch, DiagTrack, DoSvc)" IsChecked="True"/>
+                        <CheckBox x:Name="ChkHddSysMain" Content="Giữ/Bật lại SysMain (mở app nhanh trên HDD)" IsChecked="True"/>
+                        <CheckBox x:Name="ChkHddSched" Content="Tắt Scheduled Defrag ngầm (tránh giật game)" IsChecked="False"/>
+                        <CheckBox x:Name="ChkHddClean" Content="Dọn file tạm Temp &amp; Windows Update Cache" IsChecked="False"/>
+                    </UniformGrid>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="BtnApplyHdd" Grid.Column="0" Style="{StaticResource ActionBtn}" Content="💿 Áp Dụng Tweak HDD Đã Chọn" Background="#D97706" Margin="0,0,8,0" Click="BtnApplyHdd_Click"/>
+                        <Button x:Name="BtnFix100Hdd" Grid.Column="1" Style="{StaticResource ActionBtn}" Content="🛡️ Chống 100% Disk Nhanh" Background="#E11D48" Margin="0,0,8,0" Click="BtnFix100_Click"/>
+                        <Button Grid.Column="2" Style="{StaticResource ActionBtn}" Content="🪟 Optimize Drives" Background="#334155" Click="BtnOpenDfrgui_Click"/>
+                    </Grid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- CONSOLE LOG -->
+        <Border Grid.Row="3" Background="#020617" CornerRadius="10" Padding="12" BorderBrush="#1E293B" BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Margin="0,0,0,5">
+                    <TextBlock Text="NHẬT KÝ THỰC THI" FontSize="10.5" FontWeight="Bold" Foreground="#64748B"/>
+                    <Button Content="Xóa log" Background="Transparent" Foreground="#64748B" FontSize="10.5" BorderThickness="0" Cursor="Hand" HorizontalAlignment="Right" Click="BtnClearLog_Click"/>
+                </Grid>
+                <TextBox x:Name="TxtLog" Grid.Row="1" IsReadOnly="True" Background="Transparent" BorderThickness="0"
+                         Foreground="#22C55E" FontFamily="Consolas" FontSize="12"
+                         VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
